@@ -357,8 +357,12 @@ st.append(steps([
     "<b>● REC</b><br/>play your set",
     "<b>● REC</b> again<br/>(or STOP)",
     "Run <b>E4L - Binaural mix<br/>of the session</b>",
-    "Press <b>Render</b>:<br/>a binaural stereo file",
+    "Press <b>Render</b>:<br/>Session binaural.wav<br/>in the project folder",
 ]))
+st.append(Spacer(1, 2 * mm))
+st.append(P("The two REC files are the speaker feeds (not binaural). To listen to the binaural version "
+            "before rendering: <b>solo the BINAURAL MIX</b> track and press play (headphone outputs 7-8).",
+            "small"))
 st.append(Spacer(1, 8 * mm))
 st.append(P("Control it with MIDI", "h"))
 st.append(steps([

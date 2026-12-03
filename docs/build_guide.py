@@ -645,7 +645,9 @@ def build(path):
         "<b>A binaural (headphones) version of the recording:</b> run the action <b>E4L - Binaural mix "
         "of the session</b>. It plays the 4 recorded speaker feeds as 4 virtual speakers and decodes "
         "them to binaural, then opens the Render window already set: press <b>Render</b>. You get "
-        "\"Session binaural\" in the project folder.",
+        "\"Session binaural.wav\" in the project folder. The two REC files are the speaker feeds, not "
+        "binaural. To listen before rendering: <b>solo the BINAURAL MIX</b> track and play – it goes to "
+        "the headphone outputs (7-8).",
         "<b>Toolbar:</b> <b>+ LOOP</b>, <b>+ AUDIO</b>, <b>+ INPUT</b>, <b>SAVE TEMPLATE</b>, "
         "<b>LOAD TEMPLATE</b>, <b>NEW TEMPLATE</b> (see below), <b>+ SYNC</b> (reset pulse for an "
         "external sequencer, see below).",

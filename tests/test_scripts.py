@@ -104,6 +104,8 @@ check("binaural mix: BINAURAL MIX = Quad Panner on the 4 speaker places + Master
       fxf(mx, 1) == "E4L Quad Panner.jsfx" and fxp(mx, 1, "Azimuth Spread") == 90 and fxp(mx, 1, "Azimuth Spread Mode") == 0
       and fxp(mx, 1, "Radius") == 0.1 and fxf(mx, 2) == "E4L Master Bus.jsfx" and fxp(mx, 2, "Decoder") == 0
       and lb.eval("MOCK.T[%d].vals.B_MAINSEND" % mx) == 0)
+check("binaural mix: BINAURAL MIX also goes to the headphones (outputs 7-8) to listen to it",
+      lb.eval("MOCK.T[%d].sends[1][1].vals.I_DSTCHAN" % mx) == 6)
 sends_of = lb.eval("function(t) local r = {} for k, s in ipairs(MOCK.T[t].sends[0]) do r[k] = s.vals.I_SRCCHAN .. '>' .. s.vals.I_DSTCHAN end return r end")
 check("binaural mix: speakers 1, 2 -> FL, FR; speaker 3 (+135) -> rear right, 4 (-135) -> rear left",
       list(sends_of(b12).values()) == ["1024>1024", "1025>1025"] and list(sends_of(b34).values()) == ["1024>1027", "1025>1026"])

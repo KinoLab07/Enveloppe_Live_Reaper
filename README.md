@@ -255,7 +255,8 @@ The **MOVEMENT** button of each loop opens all its spatial controls in the same 
   session**. It plays the 4 recorded speaker feeds as 4 virtual speakers at their places and
   decodes them to binaural (same HRTFs as the headphones), on a `BINAURAL MIX` track, and opens
   REAPER's Render window already set (that track only, stereo, over the recording, "Session
-  binaural" in the project folder): press Render.
+  binaural" in the project folder): press Render. To listen first, solo `BINAURAL MIX` (it also goes
+  to the headphone outputs).
 
 ---
 

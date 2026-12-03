@@ -11,6 +11,7 @@
 -- It builds:
 --   BIN 1-2, BIN 3-4    copies of the recorded items (no master send)
 --   BINAURAL MIX        Quad Panner + Master Bus (Binaural), no master send
+-- BINAURAL MIX also goes to the headphone outputs (those of CUE, else 7-8): solo it to listen.
 -- and opens REAPER's Render window ready to render that track only (stem), stereo, over the
 -- recording, to "Session binaural" in the project folder: press Render.
 -- Running it again rebuilds those tracks (after a new recording).
@@ -57,6 +58,11 @@ E4L.set_param(mix, qfx, "Azimuth Spread Mode", 0)      -- LR: FL -45, FR 45, RL 
 E4L.set_param(mix, qfx, "Radius", 0.1)                 -- at the speakers (distance 1)
 local dfx = E4L.add_fx(mix, "E4L Master Bus.jsfx", "E4L Master Bus (3rd order ambisonics decoder)")
 E4L.set_param(mix, dfx, "Decoder", 0)                  -- Binaural
+-- to listen to it in REAPER: out to the headphones (the outputs of the CUE track, else 7-8).
+-- A render of the track (stem) is not affected by this hardware output.
+local cue = E4L.find_track("CUE (headphones)")
+local hp = cue and E4L.sync_output(cue) or 0
+E4L.add_hw_out(mix, 0, (hp > 0 and hp or 7) - 1)
 
 -- copies of the recorded items on BIN 1-2 / BIN 3-4, sent (mono, channel by channel) to the
 -- Quad Panner's inputs: FL, FR, RL, RR. Speaker 3 is +135 (rear right), speaker 4 -135 (rear left).
