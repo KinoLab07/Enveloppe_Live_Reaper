@@ -408,7 +408,11 @@ lua.execute("function gfx.showmenu() return 0 end")
 # ● REC: the two session tracks fed by E4L Master (after the decoder), armed, recording the output
 rx = max(200 + 4 * (26 + 5) + 20, W - 350)
 lua.execute("MOCK_CMDS = {}")
+lua.execute("MOCK_TEXT = {}")
 click(rx - 82 + 10, 36 + 10)
+lua.execute("MOCK_TEXT = {}"); frame(); stt = lua.eval("status_text_for_test()")
+check("● REC: the status line says where the files go (and that the project is not saved)",
+      "into: /projects/My set" in stt and "project not saved" in stt)
 em = tr_index("E4L Master")
 sends = lua.eval("function(i) local t = {} for k, s in ipairs(MOCK.T[i].sends[0]) do t[k] = (s.dst and s.dst.name or '') .. ':' .. tostring(s.vals.I_SRCCHAN) .. ':' .. tostring(s.vals.I_SENDMODE) end return t end")
 sl = list(sends(em).values())

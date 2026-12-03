@@ -638,7 +638,10 @@ local function rec_session()
   reaper.Undo_EndBlock("E4L: session recording tracks", -1)
   if not trs then status(err) return end
   reaper.Main_OnCommand(1013, 0)                                     -- Transport: Record
-  status("Recording the session (the 4 speakers) on REC 1-2 and REC 3-4. REC or STOP ends it.")
+  local _, proj = reaper.EnumProjects(-1, "")
+  local dir = reaper.GetProjectPath("")
+  status("Recording the session on REC 1-2 / REC 3-4 into: " .. dir ..
+         ((proj == nil or proj == "") and "  (project not saved: save it to keep the files with it)" or ""))
 end
 
 local function draw_header(tp, W)

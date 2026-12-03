@@ -118,6 +118,7 @@ MOCK_PROJINFO = {}
 function reaper.GetSetProjectInfo(_, k, v, set) if set then MOCK_PROJINFO[k] = v end return MOCK_PROJINFO[k] or 0 end
 function reaper.GetSetProjectInfo_String(_, k, v, set) if set then MOCK_PROJINFO[k] = v end return true, MOCK_PROJINFO[k] or "" end
 function reaper.GetProjectPath() return "/projects/My set" end
+function reaper.EnumProjects() return 0, MOCK_PROJFILE or "" end
 function reaper.SetTrackSelected(tr, on) tr.selected = on or nil end
 function reaper.TrackFX_GetEnabled(tr, fx) return tr.fx[fx + 1].enabled ~= false end
 function reaper.TrackFX_SetEnabled(tr, fx, on) tr.fx[fx + 1].enabled = on end

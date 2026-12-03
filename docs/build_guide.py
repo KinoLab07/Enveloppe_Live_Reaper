@@ -638,7 +638,10 @@ def build(path):
         "continues exactly where it was.",
         "<b>● REC</b> records the whole session: what goes to the 4 speakers (loops, audio files and "
         "movements, after the quad decoder) on two tracks, <b>REC 1-2</b> and <b>REC 3-4</b>. Save the "
-        "project first (Cmd+S) so the files go into its folder. REC again, or STOP, ends it.",
+        "project first (Cmd+S) so the files go into its folder (the panel's status line shows the "
+        "folder when REC starts; REAPER may use a subfolder set in File › Project settings › Media). "
+        "Unsaved project: REAPER's default recording folder (Settings › General › Paths). "
+        "REC again, or STOP, ends it. The files are WAVs named after the tracks (REC 1-2…).",
         "<b>A binaural (headphones) version of the recording:</b> run the action <b>E4L - Binaural mix "
         "of the session</b>. It plays the 4 recorded speaker feeds as 4 virtual speakers and decodes "
         "them to binaural, then opens the Render window already set: press <b>Render</b>. You get "
