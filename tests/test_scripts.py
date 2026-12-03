@@ -83,6 +83,21 @@ lb.execute("MOCK_MSG = nil; MOCK_CMDS = {}")
 lb.execute(binaural_script)
 check("binaural mix: without a recording it explains what to do (no render)",
       "no recorded session" in (lb.eval("MOCK_MSG") or "") and 40015 not in list(lb.eval("MOCK_CMDS").values()))
+lf = lupa.LuaRuntime()
+lf.execute(FXP)
+lf.execute(open(os.path.join(HERE, "mock_reaper.lua")).read())
+lf.execute("""MOCK_CMDS = {}; MOCK_SRCLEN = 95
+function reaper.ShowMessageBox(s) MOCK_MSG = s return 6 end
+local picks = { "/Users/me/Desktop/REC 1-2 (speakers).wav", "/Users/me/Desktop/REC 3-4 (speakers).wav" }
+function reaper.GetUserFileNameForRead() return true, table.remove(picks, 1) end""")
+lf.execute(binaural_script)
+fnames = [lf.eval("MOCK.T[%d].name" % i) for i in range(1, lf.eval("#MOCK.T") + 1)]
+fi = lambda n: fnames.index(n) + 1
+check("binaural mix: with no recording in the project, the two files can be chosen (Desktop) and mixed",
+      "REC 1-2 (speakers)" in fnames and "REC 3-4 (speakers)" in fnames and "BINAURAL MIX" in fnames
+      and lf.eval("MOCK.T[%d].items[1].file" % fi("REC 3-4 (speakers)")) == "/Users/me/Desktop/REC 3-4 (speakers).wav"
+      and lf.eval("MOCK.T[%d].items[1].vals.D_LENGTH" % fi("REC 1-2 (speakers)")) == 95
+      and lf.eval("MOCK_PROJINFO['RENDER_ENDPOS']") == 95 and 40015 in list(lf.eval("MOCK_CMDS").values()))
 lb.execute("""
 local E = dofile([[%s]])
 local trs = E.session_rec_tracks()

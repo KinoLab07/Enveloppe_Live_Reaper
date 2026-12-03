@@ -26,9 +26,32 @@ local recs = {}
 for _, d in ipairs(E4L.SESSION_TRACKS) do recs[#recs + 1] = E4L.find_track(d[1]) or false end
 if not recs[1] or not recs[2] or
    reaper.CountTrackMediaItems(recs[1]) + reaper.CountTrackMediaItems(recs[2]) == 0 then
-  msg("There is no recorded session yet.\n\nPress ● REC in the Live Panel, play, and stop: the " ..
-      "recording goes on the tracks REC 1-2 and REC 3-4. Then run this script again.")
-  return
+  -- no recording in this project: the two files of a session can be chosen (e.g. from the Desktop)
+  local r = reaper.ShowMessageBox("There is no recorded session in this project.\n\n" ..
+    "Do you have the two files of a session (speakers 1-2 and speakers 3-4)?\n" ..
+    "Yes = choose them now (first speakers 1-2, then speakers 3-4).\n\n" ..
+    "To record a session: press ● REC in the Live Panel, play, and stop; the recording goes on " ..
+    "the tracks REC 1-2 and REC 3-4. Then run this script again.", "E4L - Binaural mix", 4)
+  if r ~= 6 then return end
+  local files = {}
+  for k, what in ipairs({ "speakers 1-2 (REC 1-2)", "speakers 3-4 (REC 3-4)" }) do
+    local ok, f = reaper.GetUserFileNameForRead("", "Session file: " .. what, "wav")
+    if not ok or f == "" then return end
+    files[k] = f
+  end
+  for k, d in ipairs(E4L.SESSION_TRACKS) do
+    local tr = recs[k] or E4L.new_track(d[1])
+    reaper.SetMediaTrackInfo_Value(tr, "B_MAINSEND", 0)
+    local src = reaper.PCM_Source_CreateFromFile(files[k])
+    if not src then msg("Cannot read " .. files[k]) return end
+    local it = reaper.AddMediaItemToTrack(tr)
+    local tk = reaper.AddTakeToMediaItem(it)
+    reaper.SetMediaItemTake_Source(tk, src)
+    reaper.SetMediaItemInfo_Value(it, "D_POSITION", 0)
+    reaper.SetMediaItemInfo_Value(it, "D_LENGTH", (reaper.GetMediaSourceLength(src)))
+    reaper.UpdateItemInProject(it)
+    recs[k] = tr
+  end
 end
 local t0, t1 = math.huge, -math.huge
 for _, tr in ipairs(recs) do
